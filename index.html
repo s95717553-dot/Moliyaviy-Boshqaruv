@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moliyaviy Boshqaruv - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💰 Moliyaviy Boshqaruv</h1>
+            <p>Finance Tracker</p>
+        </header>
+
+        <!-- Dashboard Panel -->
+        <section class="dashboard">
+            <div class="dashboard-card balance">
+                <h3>Jami Balans</h3>
+                <p class="amount" id="totalBalance">0.00 UZS</p>
+            </div>
+            <div class="dashboard-card income">
+                <h3>Jami Daromad</h3>
+                <p class="amount" id="totalIncome">0.00 UZS</p>
+            </div>
+            <div class="dashboard-card expense">
+                <h3>Jami Xarajat</h3>
+                <p class="amount" id="totalExpense">0.00 UZS</p>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="form-section">
+            <h2>Yangi Tranzaksiya Qo'shish</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="description">Tavsif:</label>
+                    <input 
+                        type="text" 
+                        id="description" 
+                        placeholder="Masalan: Bazardan xarid" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Summa (UZS):</label>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        placeholder="0.00" 
+                        min="0" 
+                        step="0.01" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Kategoriya:</label>
+                    <select id="category" required>
+                        <option value="">Tanlang...</option>
+                        <option value="daromad">📈 Daromad</option>
+                        <option value="ozon">🛒 Ozon</option>
+                        <option value="yemak">🍽️ Ovqat-ichimlik</option>
+                        <option value="transport">🚗 Transport</option>
+                        <option value="energiya">⚡ Energiya</option>
+                        <option value="sog'liq">🏥 Sog'liq</option>
+                        <option value="boshqa">📌 Boshqa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Sana:</label>
+                    <input 
+                        type="date" 
+                        id="date" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">Qo'shish</button>
+            </form>
+        </section>
+
+        <!-- Transactions List -->
+        <section class="transactions-section">
+            <h2>Tranzaksiyalar Ro'yxati</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="daromad">Daromad</button>
+                <button class="filter-btn" data-filter="expense">Xarajat</button>
+            </div>
+
+            <div id="transactionsList" class="transactions-list">
+                <p class="empty-message">Tranzaksiyalar yo'q</p>
+            </div>
+
+            <button id="clearAllBtn" class="btn btn-danger" style="display: none;">Hammasini O'chirish</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
